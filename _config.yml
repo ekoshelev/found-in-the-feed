@@ -1,0 +1,9 @@
+# Found in the Feed: public Amazon storefront, one page per persona (built Dec 15 2026 for Lizzie).
+# GitHub Pages builds this with Jekyll. See README.md for how to add products.
+title: Found in the Feed
+description: Finds from our feeds, linked on Amazon.
+baseurl: "/found-in-the-feed"   # the repo name; set to "" if a custom domain is added later
+url: "https://ekoshelev.github.io"   # used to build full card links on /links/
+store_id: glowupfind043-20      # Amazon Associates store ID, used when a persona has no tracking ID of its own
+disclosure: "As an Amazon Associate I earn from qualifying purchases."
+exclude: [README.md, tools, Gemfile, Gemfile.lock]

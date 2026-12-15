@@ -1,0 +1,8 @@
+# Finds on this page, newest first. Add with tools/add_find.py, or by hand:
+# - name: JBL Vibe Buds            # shown on the card
+#   slug: jbl-vibe-buds            # card link anchor (/celia/#jbl-vibe-buds); never change it once pinned
+#   asin: B0XXXXXXXX               # from the amazon.com/dp/<ASIN> link; the tracking ID is added automatically
+#   link: ""                       # only for an amzn.to short link (kept exactly as given) instead of asin
+#   photo: images/<slug>/<file>.jpg # 4:5 photo from the persona's own video or still
+#   hidden: false
+[]

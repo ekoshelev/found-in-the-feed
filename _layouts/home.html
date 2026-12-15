@@ -1,0 +1,10 @@
+---
+layout: base
+---
+<div class="sub">Finds from our feeds</div>
+<nav id="menu">{% for o in site.data.personas %}<a href="{{ '/' | append: o.slug | append: '/' | relative_url }}">{{ o.name }}’s finds</a>{% endfor %}</nav>
+</header>
+<div class="people">{% for o in site.data.personas %}
+{% assign shown = site.data.finds[o.slug] | where_exp: "f", "f.hidden != true" %}
+<a class="who" href="{{ '/' | append: o.slug | append: '/' | relative_url }}"><div class="ph">{% if o.avatar and o.avatar != "" %}<img class="r" src="{{ o.avatar | relative_url }}" alt="">{% elsif shown.size > 0 %}<img src="{{ shown[0].photo | relative_url }}" alt="">{% endif %}</div>
+<b>{{ o.name }}’s finds</b><span>{{ shown.size }} find{% if shown.size != 1 %}s{% endif %}</span></a>{% endfor %}</div>

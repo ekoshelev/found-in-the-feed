@@ -1,0 +1,18 @@
+---
+layout: base
+---
+{% assign p = site.data.personas | where: "slug", page.persona | first %}
+{% if p.tag and p.tag != "" %}{% assign tag = p.tag %}{% else %}{% assign tag = site.store_id %}{% endif %}
+{% assign finds = site.data.finds[page.persona] | where_exp: "f", "f.hidden != true" %}
+{% if p.avatar and p.avatar != "" %}<img class="av" src="{{ p.avatar | relative_url }}" alt="{{ p.name }}">{% endif %}
+<div class="sub">{% if p.profile and p.profile != "" %}<a href="{{ p.profile }}" target="_blank" rel="noopener">{{ p.name }}’s finds</a>{% else %}{{ p.name }}’s finds{% endif %}</div>
+<input id="q" type="search" placeholder="Search {{ p.name }}’s finds" autocomplete="off" oninput="f(this.value)">
+<nav id="menu">{% for o in site.data.personas %}{% if o.slug != p.slug %}<a href="{{ '/' | append: o.slug | append: '/' | relative_url }}">{{ o.name }}’s finds</a>{% endif %}{% endfor %}<a href="{{ '/' | relative_url }}">Everyone</a></nav>
+</header>
+{% if finds.size > 0 %}<div class="grid" id="grid">{% for it in finds %}
+<a class="card" id="{{ it.slug | default: it.asin }}" href="{% if it.asin and it.asin != '' %}https://www.amazon.com/dp/{{ it.asin }}?tag={{ tag }}{% else %}{{ it.link }}{% endif %}" target="_blank" rel="nofollow sponsored noopener" data-n="{{ it.name | downcase | escape }}">
+  <div class="ph"><img src="{{ it.photo | relative_url }}" alt="{{ it.name | escape }}" loading="{% if forloop.index < 5 %}eager{% else %}lazy{% endif %}"></div>
+  <div class="nm">{{ it.name | escape }}</div><div class="go">View on Amazon ↗</div></a>{% endfor %}</div>
+<p class="empty" id="none" hidden>Nothing matches that.</p>
+{% else %}<p class="empty">New finds are coming soon.</p>{% endif %}
+<script>(function(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var c=document.getElementById(h);if(!c||!c.classList.contains('card'))return;c.classList.add('hi');setTimeout(function(){c.scrollIntoView({block:'center'})},60);setTimeout(function(){c.classList.remove('hi')},2600)})();function f(v){v=v.trim().toLowerCase();var n=0;document.querySelectorAll('#grid .card').forEach(function(c){var s=!v||c.dataset.n.indexOf(v)>-1;c.style.display=s?'':'none';if(s)n++});var e=document.getElementById('none');if(e)e.hidden=n>0}</script>
