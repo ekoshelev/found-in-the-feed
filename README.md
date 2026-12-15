@@ -2,11 +2,11 @@
 
 A public storefront with one page per persona. Each card is a product photo; tapping it opens the product on Amazon with our Associates tracking ID. Built for Lizzie's affiliate personas, separate from Photo Remix.
 
-- Live site (GitHub Pages): https://ekoshelev.github.io/found-in-the-feed/
-- Pages: `/celia/`, `/sloane/` (only these two for now; Olivia and Hazel are banned, no pages)
+- GitHub Pages URL when enabled: https://ekoshelev.github.io/found-in-the-feed/
+- Pages: `/layla/`, `/celia/`, `/sloane/`
 - Card links for Pinterest pins: `/links/` (not linked from the site, hidden from search)
 
-It is a plain Jekyll site that GitHub Pages builds by itself on every push to `main`. No server, no database, no keys or secrets anywhere in this repo. Keep it that way.
+It is a plain Jekyll site that GitHub Pages can build from `main` when enabled. No server, no database, no keys or secrets anywhere in this repo. Keep it that way.
 
 ## How it fits together
 
@@ -43,7 +43,7 @@ To hide a card without deleting it (so old pins still land on the page), add `hi
 
 ## Card links (for Pinterest)
 
-Pinterest isn't an approved Amazon Associates site, so pins link to the card on this site instead of to Amazon: `https://ekoshelev.github.io/found-in-the-feed/celia/#teal-puffer-jacket`. Opening it scrolls to that card and highlights it for a couple of seconds. Every link is listed at `/links/` with a Copy button. A card's `slug` must never change after a pin uses it.
+Pinterest isn't an approved Amazon Associates site, so pins link to the card on this site instead of to Amazon: `https://ekoshelev.github.io/found-in-the-feed/celia/#teal-puffer-jacket`. Opening it scrolls to that card and outlines it while its hash is selected. Every link is listed at `/links/` with a Copy button. A card's `slug` must never change after a pin uses it.
 
 ## Profile pictures
 
@@ -73,3 +73,7 @@ If a change can't meet these, don't ship it; tell Lizzie.
 gem install jekyll
 jekyll serve        # then open http://localhost:4000/found-in-the-feed/
 ```
+
+## Direct links
+
+Use `/layla/#hobibear-snow-boots` for the winter boots. Every published card has a copy-link button. The creator path and immutable product slug identify a specific card. A link opens the card even after search filtering. Only a shopper’s tap on the product opens Amazon. Keep one slug per item per page. The optional fields `feature`, `alt` and `focus: bottom` describe a product and support vertical lifestyle photos.

@@ -1,18 +1,42 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{{ page.title_text | default: site.title }}</title>
+<title>{{ page.title_text | default: site.title | escape }}</title>
 {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
-<meta name="description" content="{{ page.desc_text | default: site.description }}">
-<meta property="og:title" content="{{ page.title_text | default: site.title }}">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
+<meta name="description" content="{{ page.desc_text | default: site.description | escape }}">
+<meta property="og:title" content="{{ page.title_text | default: site.title | escape }}">
 <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
-</head><body><div class="wrap">
+</head>
+<body><div class="wrap">
 <header><div class="bar">
-  <button type="button" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('on')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <h1><a href="{{ '/' | relative_url }}">Found in the Feed</a></h1>
-  {% if page.persona %}<button type="button" aria-label="Search" onclick="var q=document.getElementById('q');q.classList.toggle('on');q.focus()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></button>{% else %}<span class="sp"></span>{% endif %}
+<button type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h12"/></svg></button>
+<h1><a href="{{ '/' | relative_url }}">Found in the Feed</a></h1>
+{% if page.persona %}<button type="button" aria-label="Search" aria-controls="q" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>{% else %}<span class="sp"></span>{% endif %}
 </div>
 {{ content }}
-<footer>{{ site.disclosure }}<br>Links go to Amazon. Prices and availability are shown on Amazon.</footer>
-</div></body></html>
+<footer>{{ site.disclosure }}<br>Prices and availability are shown on Amazon.</footer>
+<div id="toast" role="status"></div>
+</div>
+<script>
+const controls = document.querySelectorAll('header button[aria-controls]');
+for(const btn of controls) {
+  const target = document.getElementById(btn.getAttribute('aria-controls'));
+  if(!target){ btn.style.visibility='hidden'; continue; }
+  btn.onclick = () => {
+    const open = !target.classList.contains('on');
+    for(const b of controls){
+      const active = open && b === btn;
+      b.setAttribute('aria-expanded', String(active));
+      document.getElementById(b.getAttribute('aria-controls'))?.classList.toggle('on', active);
+    }
+    if(open && target.tagName==='INPUT') target.focus();
+  };
+}
+document.addEventListener('keydown',e=>{
+  const active = document.querySelector('header button[aria-expanded="true"]');
+  if(e.key==='Escape' && active){ active.click(); active.focus(); }
+});
+</script>
+</body></html>

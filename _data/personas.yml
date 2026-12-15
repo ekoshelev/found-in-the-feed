@@ -1,6 +1,12 @@
-# One entry per public page. Lizzie, Dec 15: "right now we only need Celia and Sloane".
+# Each creator has one public page. Keep slugs stable after links are shared.
 # slug: the page address (/celia/). avatar: the persona's own account avatar, a square photo in images/<slug>/.
 # tag: that page's Amazon tracking ID (create it in Associates first); blank = store_id from _config.yml.
+- slug: layla
+  name: Layla
+  handle: laylafinds123
+  profile: https://www.tiktok.com/@laylafinds123
+  avatar: ""
+  tag: ""
 - slug: celia
   name: Celia
   handle: celiafinds123
