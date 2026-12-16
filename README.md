@@ -2,11 +2,11 @@
 
 A public storefront with one page per persona. Each card is a product photo; tapping it opens the product on Amazon with our Associates tracking ID. Built for Lizzie's affiliate personas, separate from Photo Remix.
 
-- GitHub Pages URL when enabled: https://ekoshelev.github.io/found-in-the-feed/
-- Pages: `/layla/`, `/celia/`, `/sloane/`
+- Public, listed website: https://found-in-the-feed.pairedclove128.chatgpt.site/
+- Active Amazon pages: `/celia/` and `/sloane/`. The former Layla link now opens a creator choice. Layla is TikTok-only.
 - Card links for Pinterest pins: `/links/` (not linked from the site, hidden from search)
 
-It is a plain Jekyll site that GitHub Pages can build from `main` when enabled. No server, no database, no keys or secrets anywhere in this repo. Keep it that way.
+This is the Jekyll source for the storefront. The public site hosts the rendered pages and its own private aggregate counter. A GitHub push by itself does not deploy a new public storefront. Keep secrets out of this repo.
 
 ## How it fits together
 
@@ -43,7 +43,7 @@ To hide a card without deleting it (so old pins still land on the page), add `hi
 
 ## Card links (for Pinterest)
 
-Pinterest isn't an approved Amazon Associates site, so pins link to the card on this site instead of to Amazon: `https://ekoshelev.github.io/found-in-the-feed/celia/#teal-puffer-jacket`. Opening it scrolls to that card and outlines it while its hash is selected. Every link is listed at `/links/` with a Copy button. A card's `slug` must never change after a pin uses it.
+Pinterest isn't an approved Amazon Associates site, so pins link to the card on this site instead of to Amazon: `https://found-in-the-feed.pairedclove128.chatgpt.site/celia/?src=pin&post=boots-01#hobibear-snow-boots`. Opening it scrolls to that card and outlines it while its hash is selected. Every link is listed at `/links/` with a Copy button. A card's `slug` must never change after a pin uses it.
 
 ## Profile pictures
 
@@ -55,7 +55,7 @@ Use the persona's own account avatar. No bot opens TikTok, Instagram, YouTube, S
 
 ## Tracking IDs
 
-Each page can have its own Amazon tracking ID (e.g. `celia-shop-20`): create it in Amazon Associates first, then set `tag:` in `_data/personas.yml`. A blank `tag` uses the Store ID `glowupfind043-20`.
+For each active creator verify a feed tracking ID and channel IDs directly in Amazon first. Use matching IDs in `_data/personas.yml` and the allowlist in `finds.js`. Unknown sources use the same creator’s feed ID. Link generation is available on `/links/`. Choose a platform (ig, pin, snap, yt) and a placement (bio or boots-01). Add new post keys to both the JS and the hosted server validation rules before use. Never place viewer identifiers in these fields. Shared bio links identify the platform, not an individual post. The aggregate counter measures landings and outbound clicks. Amazon reports orders and commissions by tracking ID.
 
 ## Amazon rules (Lizzie's standing rules, Dec 13)
 
@@ -76,4 +76,4 @@ jekyll serve        # then open http://localhost:4000/found-in-the-feed/
 
 ## Direct links
 
-Use `/layla/#hobibear-snow-boots` for the winter boots. Every published card has a copy-link button. The creator path and immutable product slug identify a specific card. A link opens the card even after search filtering. Only a shopper’s tap on the product opens Amazon. Keep one slug per item per page. The optional fields `feature`, `alt` and `focus: bottom` describe a product and support vertical lifestyle photos.
+Use `/celia/#hobibear-snow-boots` or `/sloane/#hobibear-snow-boots` with the source and placement before the # for each campaign. Every published card has a copy-link button. The creator path and immutable product slug identify a specific card. A link opens the card even after search filtering. Only a shopper’s tap on the product opens Amazon. Keep one slug per item per page. The optional fields `feature`, `alt` and `focus: bottom` describe a product and support vertical lifestyle photos.

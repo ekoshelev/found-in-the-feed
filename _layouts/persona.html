@@ -2,7 +2,7 @@
 layout: base
 ---
 {% assign p = site.data.personas | where: "slug", page.persona | first %}
-{% if p.tag and p.tag != "" %}{% assign tag = p.tag %}{% else %}{% assign tag = site.store_id %}{% endif %}
+{% assign tag = p.tag %}
 {% assign finds = site.data.finds[page.persona] | where_exp: "f", "f.hidden != true" %}
 {% if p.avatar and p.avatar != "" %}<img class="av" src="{{ p.avatar | relative_url }}" alt="{{ p.name | escape }}">{% endif %}
 <div class="sub"><a href="{{ p.profile | escape }}" target="_blank" rel="noopener">{{ p.name | escape }}’s finds</a></div>
@@ -17,7 +17,7 @@ layout: base
     <div class="ph"><img src="{{ it.photo | relative_url }}" alt="{{ it.alt | default: it.name | escape }}" class="pos-{{ it.focus | default: 'center' | escape }}" loading="{% if forloop.index < 5 %}eager{% else %}lazy{% endif %}"></div>
     <h2 class="nm">{{ it.name | escape }}</h2>
     {% if it.feature %}<p class="detail">{{ it.feature | escape }}</p>{% endif %}
-    <span class="go">View on Amazon <span aria-hidden="true">↗</span></span>
+    <span class="go">View on Amazon · paid link</span>
   </a>
   <button class="copy" type="button" data-copy aria-label="Copy link to {{ it.name | escape }}" title="Copy product link">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M9 15l6-6m-4-3 2-2a5 5 0 0 1 7 7l-3 3m-4 4-2 2a5 5 0 0 1-7-7l3-3"/></svg>

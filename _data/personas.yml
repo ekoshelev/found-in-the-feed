@@ -1,21 +1,23 @@
-# Each creator has one public page. Keep slugs stable after links are shared.
-# slug: the page address (/celia/). avatar: the persona's own account avatar, a square photo in images/<slug>/.
-# tag: that page's Amazon tracking ID (create it in Associates first); blank = store_id from _config.yml.
-- slug: layla
-  name: Layla
-  handle: laylafinds123
-  profile: https://www.tiktok.com/@laylafinds123
-  avatar: ""
-  tag: ""
+# Only confirmed, Amazon-issued IDs for the active creator and channel.
 - slug: celia
   name: Celia
   handle: celiafinds123
   profile: https://www.tiktok.com/@celiafinds123
-  avatar: ""
-  tag: ""
+  avatar: ''
+  tag: celia-feed-20
+  channels:
+    pin: celia-pin-20
+    ig: celia-ig-20
+    snap: celia-snap-20
+    yt: celia-yt-20
 - slug: sloane
   name: Sloane
   handle: sloanefinds123
   profile: https://www.tiktok.com/@sloanefinds123
-  avatar: ""
-  tag: ""
+  avatar: ''
+  tag: sloane-feed-20
+  channels:
+    pin: sloane-pin-20
+    ig: sloane-ig-20
+    snap: sloane-snap-20
+    yt: sloane-yt-20

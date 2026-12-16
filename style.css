@@ -60,3 +60,16 @@ header{padding-top:20px}.sub{font-size:1.15rem}
 footer{max-width:42rem;margin:1.65rem auto 0;line-height:1.6}
 @media(max-width:359px){.wrap{padding-inline:9px}h1{font-size:7.3vw}.detail{font-size:.95rem}}
 @media(prefers-reduced-motion:reduce){.ph{transition:none}}
+
+/* The storefront has two active cross-post creators. */
+.people{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.7rem,3vw,1.6rem);max-width:49rem}
+.who:first-child{grid-column:auto}.people .who .ph{aspect-ratio:4/5;max-height:none}
+.grid:has(>.card:only-child){grid-template-columns:minmax(0,25rem);justify-content:center}
+.grid>.card:only-child .nm{font-size:1.22rem}
+.grid>.card:only-child .ph{aspect-ratio:4/5;max-height:57svh}
+.shop .go{display:block;text-align:center;color:white;background:#194b46;border-radius:12px;padding:.86rem 1rem;margin:.9rem 0 0;font-size:1rem;font-weight:600}
+.shop:hover .go,.shop:focus-visible .go{background:#0f3934}
+.legacy{text-align:center}.legacy a{display:block;color:var(--accent);padding:.75rem}
+footer small{font-size:.82rem}.links .lk{flex-wrap:wrap}.links .lk div{min-width:0;flex:1}
+.links select{background:white;color:var(--ink);border:1px solid var(--line);border-radius:.6rem;padding:.55rem;font:inherit}
+.links .filters{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}

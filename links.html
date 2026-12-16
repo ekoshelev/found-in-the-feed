@@ -6,7 +6,9 @@ title_text: "Card links · Found in the Feed"
 ---
 <div class="sub">Product links</div></header>
 <div class="links">
-<p class="empty" style="padding:8px 0 0">Copy a link to open the matching product on its creator’s page.</p>
+<p class="empty" style="padding:8px 0 0">Choose the platform and placement, then copy the matching creator link.</p>
+<div class="filters"><label>Platform <select id="platform"><option value="">Direct</option><option value="ig">Instagram</option><option value="pin">Pinterest</option><option value="snap">Snapchat</option><option value="yt">YouTube</option></select></label>
+<label>Placement <select id="placement"><option value="boots-01">Boots video 01</option><option value="bio">Profile bio</option></select></label></div>
 {% for o in site.data.personas %}{% assign shown = site.data.finds[o.slug] | where_exp: "f", "f.hidden != true" %}
 <h2>{{ o.name }}</h2>{% if shown.size == 0 %}<p class="empty" style="padding:4px 0;text-align:left">No finds yet.</p>{% endif %}
 {% for it in shown %}{% capture u %}{{ site.url }}{{ '/' | append: o.slug | append: '/' | relative_url }}#{{ it.slug | default: it.asin }}{% endcapture %}
@@ -15,6 +17,19 @@ title_text: "Card links · Found in the Feed"
 </div>
 
 <script>
+const channel=document.getElementById('platform'), spot=document.getElementById('placement');
+function updateLinks(){
+  for(const b of document.querySelectorAll('[data-u]')){
+    const u=new URL(b.dataset.original || b.dataset.u,location.origin);
+    if (!b.dataset.original) b.dataset.original=u.href;
+    if (channel.value){u.searchParams.set('src',channel.value);u.searchParams.set('post',spot.value)}
+    if(spot.value==='bio')u.hash='';
+    b.dataset.u=u.href;
+    const a=b.closest('.lk').querySelector('a');
+    a.href=u.href; a.textContent=u.pathname+u.search+u.hash;
+  }
+}
+channel.onchange=spot.onchange=updateLinks;updateLinks();
 async function copyProduct(b) {
   try {
     await navigator.clipboard.writeText(b.dataset.u);
