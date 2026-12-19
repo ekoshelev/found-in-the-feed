@@ -1,3 +1,21 @@
+- name: "Sweetcrispy pink gaming chair"
+  slug: sweetcrispy-pink-gaming-chair
+  asin: B0FDFL66P9   # UNVERIFIED candidate: confirm color and footrest on Amazon
+  photo: images/sloane/pink-gaming-chair.jpg
+  feature: Pink and white · Footrest
+  alt: Pink and white gaming chair with a footrest in a bedroom
+- name: "Sweetcrispy wide criss cross armchair"
+  slug: sweetcrispy-criss-cross-armchair
+  hidden: true   # no ASIN yet; add asin and remove this line
+  photo: images/sloane/criss-cross-armchair.jpg
+  feature: Cream sherpa · Flip-up arms
+  alt: Cream sherpa criss cross armchair with flip-up arms and a black base
+- name: "COLAMY NOYA dining chairs"
+  slug: colamy-noya-dining-chairs
+  hidden: true   # no ASIN yet; add asin and remove this line
+  photo: images/sloane/colamy-dining-chairs.jpg
+  feature: Beige · Set of 2
+  alt: Set of two beige COLAMY NOYA dining chairs
 - name: "COSTWAY swivel jewelry armoire"
   slug: costway-jewelry-armoire
   asin: B0B8CQWHKL
