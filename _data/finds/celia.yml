@@ -1,3 +1,21 @@
+- name: "5-drawer fabric storage dresser"
+  slug: fabric-storage-dresser
+  asin: B0CH3CHJDB
+  photo: images/celia/dresser.jpg
+  feature: White · 5 fabric drawers, metal frame
+  alt: White 5-drawer fabric storage dresser with open drawers of folded clothes
+- name: "GOSUHI U-shaped cloud sectional"
+  slug: gosuhi-cloud-sectional
+  asin: B0FNR82G47
+  photo: images/celia/cloud-sectional.jpg
+  feature: 108" modular couch · Chenille ivory
+  alt: Ivory U-shaped modular cloud sectional sofa with two ottomans
+- name: "Pinmoco thick foam headboard"
+  slug: pinmoco-foam-headboard
+  asin: B0GFWHYZZJ
+  photo: images/celia/foam-headboard.jpg
+  feature: Channel-tufted corduroy · Queen
+  alt: Tan channel-tufted corduroy headboard behind a made bed
 - name: HOBIBEAR snow boots
   slug: hobibear-snow-boots
   asin: B0CCJ6G5D9

@@ -1,3 +1,21 @@
+- name: "COSTWAY swivel jewelry armoire"
+  slug: costway-jewelry-armoire
+  asin: B0B8CQWHKL
+  photo: images/sloane/jewelry-armoire.jpg
+  feature: Full-length mirror · 360° swivel · White
+  alt: White standing jewelry armoire with a full-length mirror
+- name: "GTPLAYER big and tall executive chair"
+  slug: gtplayer-executive-chair
+  asin: B0H5QNSV4Z
+  photo: images/sloane/executive-chair.jpg
+  feature: Footrest · Black leather
+  alt: Black padded executive office chair with a footrest
+- name: "Pinmoco arched headboard"
+  slug: pinmoco-arched-headboard
+  asin: B0GS9FFJXB
+  photo: images/sloane/arched-headboard.jpg
+  feature: Adjustable height · Upholstered · Queen
+  alt: Upholstered arched headboard behind a made bed
 - name: HOBIBEAR snow boots
   slug: hobibear-snow-boots
   asin: B0CCJ6G5D9
